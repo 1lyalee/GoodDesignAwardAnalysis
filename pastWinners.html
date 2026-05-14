@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-mark 获奖作品分析合集</title>
+<style>
+
+/* ===== Global Layout ===== */
+html {
+  font-size: 14px;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #333;
+  background: #f5f5f7;
+  margin: 0;
+  padding: 0;
+}
+
+/* Limit max width and center */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ===== Shared from original files ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Product Image ===== */
+.product-image {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+
+  /* Responsive image container */
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+  /* Keep aspect ratio without cropping */
+  object-fit: contain;
+}
+
+/* ===== Product Cards ===== */
+.product-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  margin-bottom:100px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.card-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  letter-spacing: 0.02em;
+}
+
+.badge-gold {
+  background: #FAEEDA;
+  color: #633806;
+}
+
+.badge-best100 {
+  background: #E6F1FB;
+  color: #0C447C;
+}
+
+.badge-focus {
+  background: #E1F5EE;
+  color: #085041;
+}
+
+.badge-award {
+  background: #F1EFE8;
+  color: #444441;
+}
+
+.badge-year {
+  background: #f0f0f0;
+  color: #666;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.product-name {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: #1a1a1a;
+  line-height: 1.4;
+}
+
+.product-company {
+  font-size: 12px;
+  color: #888;
+  font-weight: 400;
+}
+
+.card-body {
+  padding: 16px 20px;
+}
+
+/* ===== Section Labels (colored background) ===== */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* 四大视角对应 - blue tint */
+.section-label-perspectives {
+  background: #f0f7ff;
+  color: #1a4a7a;
+  border-left: 3px solid #4a90d9;
+}
+
+/* 评审委员评语 - warm tint */
+.section-label-comments {
+  background: #fff8f0;
+  color: #7a4a1a;
+  border-left: 3px solid #d9a04a;
+}
+
+/* ===== Perspectives Grid ===== */
+.perspectives {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.persp-item {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid #eef0f2;
+}
+
+.persp-tag {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.tag-human {
+  color: #085041;
+}
+
+.tag-industry {
+  color: #0C447C;
+}
+
+.tag-social {
+  color: #633806;
+}
+
+.tag-time {
+  color: #712B13;
+}
+
+.persp-text {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ===== Comment Box ===== */
+.comment-box {
+  background: #fffbf5;
+  border-left: 3px solid #e8c97a;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.comment-label {
+  font-size: 11px;
+  color: #b08d55;
+  margin-bottom: 5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.comment-text {
+  font-size: 13.5px;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* ===== Insight Box ===== */
+.insight-box {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  background: #fafafa;
+}
+
+.insight-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.insight-text {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ===== Divider ===== */
+.divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 14px 0;
+}
+
+/* ===== Missing tag ===== */
+.missing-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: #999;
+  background: #f5f5f5;
+  border: 1px dashed #ddd;
+  border-radius: 20px;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+/* ===== Note tag ===== */
+.note-tag {
+  display: inline-block;
+  font-size: 11px;
+  background: #FAEEDA;
+  color: #633806;
+  border-radius: 20px;
+  padding: 2px 8px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* ===== Page Title ===== */
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+/* ===== Category separator ===== */
+.category-separator {
+  margin: 36px 0 28px;
+  text-align: center;
+}
+
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #666;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.category-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-software {
+  background: #4a90d9;
+}
+
+.dot-mixed {
+  background: #d9a04a;
+}
+
+.dot-hardware {
+  background: #888;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .perspectives {
+    grid-template-columns: 1fr;
+  }
+  .container {
+    padding: 16px 12px;
+  }
+  .card-body {
+    padding: 14px 16px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="page-title">G-mark 获奖作品分析合集</div>
+
+<div class="category-separator">
+  <span class="category-label"><span class="category-dot dot-software"></span>软件 / 服务 / 数字产品</span>
+</div>
+
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/serendie.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-best100">Best 100</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Media & Contents</span>
+    </div>
+    <div class="product-name">Serendie Design System</div>
+    <div class="product-company">Mitsubishi Electric Corporation / Takram Japan</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●</div>
+        <div class="persp-text">设计Token作为设计师与工程师的共同语言，让非创作者也能理解设计意图；着色模式（换装型）让各业务线人员无需专业知识即可快速适配产品外观。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">解决三菱电机内部核心痛点：跨部门壁垒高、UI设计师资源不足、瀑布式开发慢。通过Design System将原型验证周期压缩，直接提升新业务创造效率。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">完全开源（Figma Community + GitHub公开）——将内部设计资产转化为社会公共知识财产。"扩大设计公共性"，推动行业设计素养整体提升。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">面向多样事业领域与发展阶段的可适应性设计（骨架共通+外观可换）——为三菱电机从家电到宇宙的业务体系提供长期演化基础。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">能在一个部门间壁垒高、业务领域多元的大型组织中构建如此完备的UI系统，令人惊叹。通过设计Token在国际范围内共享颜色与字体，不仅提升了协作品质，也使非创作者更易于理解。此外，以开源形式向社会开放、作为共创空间的理念，促进了知识的流通与素养的提升。将其评价为扩大设计公共性的贡献，我认为是高度值得肯定的。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">这个奖的突破点不在于"做了设计系统"本身，而在于"开源"这个决策。评委明确使用了"设计公共性"这个词——从企业内部工具变成社会知识基础设施，这才是社会视角的加分逻辑。对申报者的启示：内部工具若能开放共享，评审框架会将其纳入不同量级的评判。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-best100">Best 100</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Media & Contents</span>
+    </div>
+    <div class="product-name">Official website for the Japan Pavilion at Expo 2025 Osaka, Kansai, Japan</div>
+    <div class="product-company">Nippon Design Center, Inc.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">"初中二年级也能享受"作为可读性基准；Generator让网站本身也有"生命感触感"；来馆前建立关系→来馆后回顾，设计了完整的时间轴体验而非单次访问——用户旅程被当作核心设计对象。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">《月刊日本馆》开馆一年前上线，每月不同专题培养长期兴趣——将传统展览宣传的"上线即结束"模式转变为"持续内容运营"，是内容产品化的典型示范。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">"生命"与"循环"这一抽象主题被转化为国际普遍价值的表达——不只是日本馆宣传，而是试图将日本文化美学与全球语境对接，评委明确称其为"应传承给后代的文化成就"。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">展览结束后仍可持续使用（来馆后回顾功能）；将"信息设计教育视角"的价值纳入评价——评委认为这个网站本身将作为信息设计史上的参照物被记录和传承。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">将网站与展馆无缝连接的设计，将参观前的准备、参观中的体验与参观后的回顾融为一体。这是融合数字与现实世界的体验设计的全新指标。以色彩与字体为核心的高审美品质UI设计，使信息得以直觉性、美观地传递，并引发深度学习。值得特别指出的是，"生命"与"循环"这两个抽象主题被转化为可以切身感受、视为己事的表达，并转化为传达国际普遍价值的努力。从信息设计教育的视角来看，这是一项应当传承给后代的文化成就。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语最后一句最关键："从信息设计教育的视角看，应传承给后代的文化成就"——评委把一个展览网站上升到了文化遗产的高度。这背后的逻辑是：它不只是完成了"宣传展览"的任务，而是示范了如何用网站设计处理抽象价值、跨文化传达、长时间用户关系三个几乎不可能同时解决的问题。对比同批次的设计系统（Serendie）获Best 100的原因（设计公共性），这个网站获Best 100的原因是"文化传达的设计方法论示范"——两者都是用设计解决了超出工具本身的命题。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/photo_backup.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">Photo Backup</div>
+    <div class="product-company">BUFFALO INC.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">四成用户不做备份，主因是"不知道怎么做"和"太麻烦"——接插即用、自动备份、第二次以后只同步新增数据，三个设计决策精准回应这三个障碍。无需注册、无需复杂套餐、所有功能免费——将使用摩擦归零。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">Buffalo作为SD卡/USB/外置SSD领导厂商，将硬件产品与软件服务整合——不只卖存储设备，而是提供"数据保护完整解决方案"。支持SD卡、USB、SSD多设备，且支持iCloud照片库范围备份，技术覆盖面扎实。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●</div>
+        <div class="persp-text">旧设备可作为备份用途再利用（reuse）——将"用完即弃的存储设备"重新定义为长期使用的资产，配合Buffalo的可持续社会贡献定位，将单个产品功能联系到SDGs议题，给普通工具赋予了环保叙事。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●</div>
+        <div class="persp-text">承诺持续扩展兼容设备范围；支持已有设备再利用——但整体时间视角相对薄弱，主要是改善型产品在当下用户痛点上的精准解答，长期演化路径论述不足。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">在使用在线云存储服务保存智能手机照片和视频日趋普及的今天，想必也有不少人对数据量增加带来的容量限制和每月使用费用感到担忧。本产品是一款将智能手机的照片和视频数据备份至USB设备等存储介质的应用程序。仅需将设备插入智能手机，即可自动、且在离线状态下进行数据传输的服务设计，因其切合用户真实需求而获得高度评价。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">这份评语是本批次最接地气的一篇——评委开篇先以"用户视角"描述云存储的痛点（容量限制+月费），再直接说明这个产品解决了什么。没有宏大叙事，没有未来期许，就是一句话："切合用户真实需求（ユーザーのニーズに沿ったサービスデザイン）"。这正是改善型产品评审的典型判断逻辑：不需要创造新品类，只需要把一个真实存在的问题用"适切"的方式解决。Photo Backup的获奖提示：即使是非常简单的工具类App，只要能把用户问题描述清楚、解法摩擦足够低、且与硬件生态有机整合，也完全能够通过G-mark评审。评委不歧视"小而精"的产品。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-best100">Best 100</span>
+      <span class="badge badge-year">2024</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">one sec</div>
+    <div class="product-company">riedel.wtf apps S.L.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">不封锁、不删除，而是插入"一秒呼吸"——让大脑从肌肉记忆中脱离，做出有意识的决定。设计摩擦（design friction）作为关怀手段，而非惩罚手段，体现对人性弱点的深刻理解。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">在充斥dark patterns（暗黑设计模式）的数字行业中，反其道而行——用摩擦设计降低用户参与度。创造了"数字健康"细分赛道中基于行为科学的新产品范式。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">直接回应社交媒体过度使用导致的社会心理健康危机与民主制度风险。与社会科学、交互设计研究者合作验证长期可用性——将产品定位为社会实验而非商业产品。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">2020年疫情期间个人需求出发，两周内屏幕时间降44%，之后开放App Store——从个人实验到社会工具的演化路径，并持续与研究者合作验证长期效果。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">one sec是在近年来备受应用市场关注的数字健康领域，针对智能手机成瘾症状采用循证方法（evidence-based approach）的服务。其特点在于：并非完全封锁，而是以数秒介入为核心的细腻交互设计。在暗黑设计模式盛行的现代IT行业，这是罕见的案例，不仅在于扩大用户基础，更在于与社会科学及交互设计领域的研究者开展实验、证明其长期可用性，堪称行业的示范样本。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语核心词是"循证（evidence-based）"和"示范样本（role model）"——评委认可的不仅是产品效果，而是其方法论的可复制性与示范价值。这正是G-mark评审中"能否成为起点"的最直接体现。在dark patterns横行的行业里，one sec的存在本身就是一种设计伦理声明——五大理念中"伦理（ETHICS）"的完美注脚。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2024</span>
+      <span class="badge badge-year">Media & Contents</span>
+    </div>
+    <div class="product-name">LINE Seasonal Effects</div>
+    <div class="product-company">LINE Plus Corporation</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">出现在主页Home区而非隐藏功能角落——无需主动寻找，用最小操作路径触达；针对不同重要性优化动效强度（重要纪念日强效，一般节日轻效）；暗色/亮色模式均保证高可读性——每个细节都在降低认知负担。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">将纪念日提醒与Action按钮、礼物服务、捐款流程有机串联——把情感触发点转化为平台内服务的自然入口。这是将情感设计转化为商业闭环的典型产品化思路，而且是平台既有服务的增值，非新建。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">近2亿MAU的平台上，将国家事件、人际周年纪念、公共服务活动（防灾、捐款等）统一纳入提醒体系——使LINE从通讯工具进化为"社会感知基础设施"，让用户与社会重要时刻保持连接。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">2022年上线，承诺持续扩展节日、灾害救援、社会活动内容——将"季节效果"设计为可持续增长的内容框架，而非一次性功能。各国本地化重要事件的持续添加，使其成为有时间厚度的文化积累。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">这是一个能让用户想起重要纪念日的消息应用特效功能。花朵和爱心的动态图形出现在屏幕上，告知用户"今天对某人或社会来说是重要的一天"。这个功能必定能给人带来意外的提示，鼓励人们做些美好的事情，例如发送一条消息。手中的小小提醒，能给用户带来莫大的幸福。这是出色的传播设计。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语最后一句"这是出色的传播设计（outstanding communication design）"——评委用的是"传播设计"而非"交互设计"或"UX设计"。这个定性很精准：LINE Seasonal Effects的本质不是功能，而是一种传播媒介——它把抽象的"社会性纪念"具象化为每个用户手机屏幕上的视觉瞬间，然后将这个瞬间转化为行动冲动。评语里"hand"（手中）这个词也是刻意的：提醒发生在最私密的屏幕上，而不是公共广告牌——这种私密性让情感连接更真实。G-mark在这里表彰的是"用设计重新激活人与人之间的情感联系"这件事本身。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/kabepita.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2024</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">Kabepita（かべぴた）</div>
+    <div class="product-company">Komatsu Co., Ltd. / Doshisha University Intelligent Mechanism Laboratory</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">面向建筑、室内、工程、房产、设计师等全年龄段用户；高可视性按钮设计使非专业者也能操作；内置备忘功能替代手账；图片传输功能实现远程识别——将数小时人工作业压缩为数秒手机操作。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">产学联合开发"自动纹理识别程序"并申请专利——不只是颜色形状，而是识别"素材感"（质感），识别精度超90%，识别时间数秒。这是针对行业长年未解决的具体技术痛点的突破性解法。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●</div>
+        <div class="persp-text">减少现场车辆移动降低CO2排放；精确识别减少废弃建材实现再利用——从劳动效率改善到SDGs贡献，将行业级工具升格为社会议题的回应。30年经验中"优秀人才因单调作业离职"的叙述，也将其定位为留住人才的行业改革工具。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">代表董事30年行业经验驱动——这个问题被搁置了30年，是因为"没有技术解法"，而非没人意识到。与大学研究室的相遇打开了技术可能性，将长年积累的行业知识转化为可落地的专利技术。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">本应用程序是一款用于识别壁纸品番（产品编号）及制造商的工具。仅需用智能手机拍摄施工完成的室内壁纸，AI便可在数秒内识别品番与制造商，大幅削减识别所需的时间、劳力与成本。通过产学合作开发出的高精度图像识别程序，不仅识别颜色与形状，更能识别素材感（质感），加之识别时间仅数秒的便捷性与实用易用的操控性，受到高度评价。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语结构非常直白：先说清楚"解决什么问题"，再说"技术怎么做到的"，最后说"操作体验怎么样"——这正是G-mark评价评论四步法（背景→课题→优点→未来）的压缩版。这件作品的加分点在于"产学联合"这个标签——大学专利技术+行业实战需求，是G-mark非常青睐的创新路径，因为它同时满足了产业视角（技术合理性）和人类视角（真实使用场景）。对申报者启示：如果有产学合作背景，务必在申报材料中突出联合研发过程和专利状态，评委会将其作为技术可信度的重要依据。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/miui_home.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2022</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">MIUI Home</div>
+    <div class="product-company">Beijing Xiaomi Mobile Software Co., Ltd. (China)</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">标准化组件设计大幅降低跨设备学习成本；多端一致的交互与视觉体验，让家庭中不同成员（老人、小孩）都能无障碍使用；适配各种带屏终端的去中心化控制体验。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">可持续组件系统——能适应从单设备到全屋智能的扩展变化；新带屏设备可轻松接入同一UX系统，带来一致体验。这是一套面向AIoT时代的"设计基础设施"，而非单次设计交付物。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●</div>
+        <div class="persp-text">降低智能家居入门门槛，让"每个家庭都能轻松进入智慧生活"——以设计系统的可扩展性推动智能家居的社会普及，而非只服务高端用户群体。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">"可持续组件系统"是时间视角的核心论点：无论未来出现何种新的带屏终端，都能纳入同一套UX体系。这是将"设计的长期适应性"作为核心竞争力的典型表达。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">MIUI Home整合了小米智能家居设备，将遥控、语音识别、触摸屏等多样化的交互方式整合组织进简洁的UI/UX之中，降低了需要应对大量带屏设备的用户的使用门槛。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">这份评语异常简短，但核心词只有一个："降低门槛（lowers the threshold）"。与Mi Home（2019）的评语对比很有意思：Mi Home被表彰的是"改变生活方式的社会规模"，MIUI Home被表彰的是"复杂系统的简化整合能力"。同一家公司，三年间从"平台规模"转向"系统设计质量"——这说明G-mark对同一品牌的评审视角在随其产品演化而调整，不会只用一个框架重复表彰。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-best100">Best 100</span>
+      <span class="badge badge-year">2019</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">Mi Home / Xiaomi Home</div>
+    <div class="product-company">Beijing Xiaomi Mobile Software Co., Ltd.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">一键全屋智能控制、界面操作与语音双通道、个性化场景设置、家人设备共享——将复杂IoT系统压缩为零门槛的日常使用体验，视觉设计清晰简洁易懂。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">支持小米生态链+第三方厂商，覆盖Bluetooth/WiFi/ZigBee多协议，连接1.7亿台设备，超越Google和Apple成为全球最大IoT平台，并与IKEA建立全球战略合作——平台规模本身即是产业壁垒。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">以中国庞大消费市场为背景，将智能生活从高端小众推向普通家庭——在2019年"mobile+AIoT"双引擎战略下，主动塑造21世纪新生活方式，评委明确点出"带来更美好更有意义的生活"。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">2013年上线至2019年持续迭代，从单设备控制演化为全屋智能生态——六年的平台积累本身就是时间视角中"持续改善"的有力证据。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">21世纪的生活方式早已超越了我们的想象。如今，仅凭手机这一台设备，我们就能处理许多事务与操作。小米智能家居控制平台让用户能够连接并掌控家中电器及其他小米智能设备。以中国庞大的消费市场为依托，小米得以将旗下所有智能设备互联互通，并通过手机实现连接与控制。应用程序的视觉设计与信息呈现清晰、简洁、易于使用。这一设计为人们带来了极大的便利，深刻地塑造了新的生活方式，并有望凭借这份便利，带来更美好、更有意义的生活。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语开篇"21世纪生活方式超越想象"不是套话，是评委在用宏观社会背景为这个奖项背书——说明他们认为Mi Home的规模和影响力已经达到了"改变生活方式"的量级。这是Best 100社会视角的典型论证路径：不评具体功能，而是论证这个设计对生活形态的整体影响。对申报者的启示：平台型产品要突出"生态规模+生活方式改变"，而不是功能列表。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="category-separator">
+  <span class="category-label"><span class="category-dot dot-mixed"></span>软硬结合 / 混合产品</span>
+</div>
+
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/reposaku.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-gold">Gold Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">Reposaku</div>
+    <div class="product-company">Ezowin Inc.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">专为"IT不懂"的老年农民设计：USB插电即用零配置、纸质会员证对准摄像头即可登录（替代安装/注册流程）、游戏化UI激发好奇心而非义务感；"使用自己感到骄傲"的体验设计——将尊严感纳入设计目标。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">独自开发みちびきCLAS（日本准天顶卫星）对应端末，内置SIM，理论误差12cm高精度定位——传统GPS精度不足以区分30cm畦宽，这是技术壁垒的正面突破。联络回数削减84%、作业效率提升18%，有具体数字支撑。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">日本农业平均年龄69岁、7成无继承人的危机背景下，将师傅"直觉"（暗默知）转化为可视化数据传给下一代——这不只是效率工具，而是日本农业知识传承危机的系统性解答。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">2020年上线→2年内导入企业3.3倍增长→181家导入实绩；明确以"未来完全自动农场"为终点——从技能可视化到农业自动化，有清晰的阶段性演化路线图。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">该作品因其彻底以用户为中心的服务设计理念而受到高度赞誉。基于对多元需求与用户构成的深入观察，融入了老年人和非熟练用户也能直觉操作的设计、细致的安全考量，以及针对现实问题的应对措施。针对农业产业劳动力短缺和人口老龄化等问题，通过数字技术实现知识传承与作业效率提升，从而减轻农民负担，促进农业从业者的增加。未来，有望通过进一步强化以用户为中心的设计，并将其扩展至多个领域与地区，为地域社区和产业创造更广泛的通用价值。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">这是本批次最值得深研的一件——一个北海道小公司、单名设计师（Ayana Yamazaki）、农业垂直领域，却拿到Gold Award。原因在四个维度全部击中：人类视角的深度（为"不会IT的老人"设计，尊严感）、产业视角的技术真实性（自研硬件+具体效率数字）、社会视角的历史感（农业技艺传承危机）、时间视角的路线清晰（到完全自动农场）。评语最后一句"扩展至多个领域与地区"暗示评委看到的不只是农业工具，而是一套可复制的"数字化传承方法论"——这正是Gold Award要求的"革新性与波及力"。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/asus_healthconnect.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2024</span>
+      <span class="badge badge-year">Medical Equipment</span>
+    </div>
+    <div class="product-name">ASUS HealthConnect App & ASUS VivoWatch — Personal Health Care Solution</div>
+    <div class="product-company">ASUSTeK Computer Inc.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">老年人实时健康状态可同时共享给医院、护理者、远程家属三方；VivoWatch作为穿戴伴侣持续采集数据；专注心血管护理——这是老龄化社会中最脆弱人群的核心焦虑点的直接回应。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">2014年起与台湾医院合作，2022年扩展至长期照护系统，2023年进入偏远农村地区——十年间从医院系统集成到社区延伸，建立了覆盖城乡的医疗科技生态。结合云平台与专业医学知识提供个性化长期健康方案。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">直接解决台湾城乡医疗资源差距问题——偏远地区（如新北双溪）老人原本无法获得医疗服务，通过系统将其纳入医疗网络。消除地区间医疗获取不平等，是社会视角最有力的论点。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">十年持续设计迭代（2014→2024），从单一医院合作到全台医院系统集成，再到农村社区延伸——是本批次中时间视角最扎实的案例之一。评委明确用"10年的努力"作为评价核心。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">过去10年间，为消除台湾各地区之间的医疗资源获取差距，致力于为老年人（尤其是心血管疾病患者）设计综合医疗系统的艰辛努力受到高度赞誉。希望通过呈现该系统不仅对患者健康、更对其家属及医疗从业者的福祉做出实际贡献的证据，能够进一步成为全球的示范样本。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语有两个关键词："10年"和"全球示范"。评委并没有评价产品界面或功能设计本身，而是在表彰一种坚持——"为弱势群体解决医疗公平问题，十年如一日"这件事本身被视为设计行为。最后一句"成为全球示范"暗示评委认为这套模式有跨国复制价值，但目前缺乏"实证数据"——评语原文用了"I hope that through the presentation of evidence"，意味着评委认为如果能提供更多可量化的效果数据，这个项目可以走更高奖项。这是申报材料改进的直接信号。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/panasonic_rizmo.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Health & Beauty</span>
+    </div>
+    <div class="product-name">Panasonic RizMo</div>
+    <div class="product-company">Panasonic Corporation</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">睡眠中夹式佩戴（无感）、21g超轻量、伤痕不留的触感设计；开箱体验如礼物般被精心设计；每日App查看成为乐趣而非义务——全链路情感设计。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">手表/指环等腕部穿戴主流中，独辟蹊径：睡眠时间+内衣夹式+深部体温+睡姿传感，开创Femtech细分品类中差异化的数据采集路径。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">直接回应女性健康问题导致的经济损失这一社会议题（PMS、生育、更年期）。"一生涯的服务"设计定位——不只是产品，而是贯穿女性生命阶段的健康伙伴。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">"一生涯的服务机制"明确了长期主义立场；评审预期产品将与社会呼应持续版本迭代——硬件+App+专家服务的整体系统具备随时间演化的架构基础。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">在Femtech市场日趋活跃之际，随着穿戴设备的小型化与传感功能的进化，能够通过智能手机应用积累生命体征数据的产品正在增多。在以手表或戒指进行测量的产品占主流的情况下，聚焦于睡眠时间、着眼于深部体温与睡姿、选择以夹在内衣上的方式实现舒适传感，这一差异化独树一帜。将产品、应用与服务进行综合设计，作为"构建终身服务的设计机制"，不仅体现了企业的决心，更令人感受到今后与社会共鸣、持续版本迭代的期待。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评委用了两个关键短语："独树一帜"（指设备形态差异化）和"与社会共鸣、持续版本迭代"（指时间视角的长期性）。这个奖的得分点清晰：不是因为它是Femtech，而是因为它在Femtech赛道里选择了一个真正有洞见的切入点（睡眠+内衣夹式），并且将整个系统设计为可持续演化的架构。产品、App、专家服务三位一体，是"设计系统"思维在硬件领域的应用。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Medical Equipment</span>
+    </div>
+    <div class="product-name">Oxygen concentrator Y-5105WT / Pulse oximeter HPO-200T & Omron HealthyLife App</div>
+    <div class="product-company">OMRON HEALTHCARE Co., Ltd.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">针对患者（操控难、常焦虑）、护理者（维护负担重）、家属（无法远程确认）三类人群分别设计解决方案：紧急呼叫遥控、远程机器状态查看、应用内简易处理指南，每类需求都有对应出口。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">硬件（制氧机+血氧仪）与软件（HealthyLife App）联动，将孤立的医疗设备整合为"连接型在家疗养解决方案"——重新定义家用医疗设备的产品边界，从单品向系统转型。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">直接回应中国约1.1亿COPD患者（中重度占45%）+ 城市化独居老人增加的双重社会危机。通过提升治疗坚持率（adherence）减缓病情进展，减轻医疗系统负担。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">从现场生活观察和多方访谈出发，将患者、护理者、家属、厂商四方知识整合进设计——这套"以现场洞察驱动的整合设计方法"本身具有可延续性与可复制性。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">本产品通过应用与设备的联动，使COPD治疗效果一目了然，在中国市场的在家氧疗领域提供了划时代的解决方案，这一点受到高度评价。在COPD已成为严峻社会问题的中国，通过硬件与软件的协同，能够将与氧疗相关的各方关系者（患者、护理者、家属、厂商）紧密相连，有望对实现真正安心的氧疗做出重大贡献。这一设计背后，是该公司基于现场需求调研所获得的来自各相关方的多元洞见，被诚实、细致，且最重要的是以整合的方式落实到了设计之中。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语最后一句是整段的核心：强调设计背后的调研洞见被"诚实、细致、整合地"落实。"整合的方式（統合的に）"这个词出现得很刻意——评委在表彰的不是技术能力，而是将复杂利益相关方的需求真实地统一进单一设计系统的方法论诚意。这是G-mark对"调研驱动型设计"的最高认可表达。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Medical Equipment</span>
+    </div>
+    <div class="product-name">Stelo by Dexcom — Wearable Glucose Biosensor</div>
+    <div class="product-company">Dexcom</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">柔和配色+精细造型消除社交羞耻感与心理焦虑；27mm×24mm×4.57mm极小体型+2.83g超轻；一体化穿戴器实现单步自助佩戴无需医疗协助；替代指尖采血——从痛苦体验到无感日常。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">美国FDA首款非处方（OTC）连续血糖监测仪——打破CGM需医生处方的行业壁垒，开创"消费级医疗级血糖监测"全新品类，将专业医疗设备市场向大众健康市场延伸。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">全球糖尿病持续增长背景下，以SDG3（良好健康与福祉）为明确框架；减少医院依赖、支持主动自我管理；面向2型糖尿病和前驱糖尿病的非胰岛素用户群体——这是被主流医疗体系忽视的最大人群。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">Dexcom此前推出G7（医疗处方级），Stelo是其向消费市场延伸的下一步——技术积累在先，市场开拓在后，体现了中长期产品演化路径的清晰规划。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">该产品因其能够轻松自然地实现365天24小时血糖监测的能力而受到高度赞誉，为CGM（连续血糖监测）系统提供了革命性的解决方案。在糖尿病于全球持续增长的背景下，一体化设计使用户无需医疗辅助即可使用。企业的知识积累与创新巧思被诚实、细致地融入设计之中，直至颜色与形状的细节，使用户能够在毫无焦虑的状态下自然地使用。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">和OMRON评语一样，这里再次出现了"诚实、细致地融入设计（sincerely and carefully incorporated into the design）"的表述——这是同一批评审委员（村上存、石川善树等）的惯用语，代表他们对"设计背后有真实用户洞察"的最高认可。特别值得注意的是评语点名"颜色与形状的细节"——说明评委看的不只是功能逻辑，造型本身的去医疗化处理（柔和色彩、低存在感外观）被认为是解决"使用焦虑"这一核心问题的关键设计决策，不是装饰。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/xiaomi_band7.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-award">Good Design Award</span>
+      <span class="badge badge-year">2022</span>
+      <span class="badge badge-year">System & Service</span>
+    </div>
+    <div class="product-name">Xiaomi Smart Band 7</div>
+    <div class="product-company">Beijing Xiaomi Mobile Software Co.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">全面屏无实体按键实现"无感佩戴"；与手机交互同步、零学习成本；图形+色彩区分健康数据类型；异常数据振动+图形双重提示——细节面面俱到。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●</div>
+        <div class="persp-text">针对异形屏的全新系统设计——将可读性与效率最大化。动态设计系统兼顾视觉统一性与信息层级，在同价位产品中技术整合度领先。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●</div>
+        <div class="persp-text">疫情背景下健康关注度急升，以54欧元的低价格将健康监测普及化——让更广泛人群可获得个人健康数据管理能力，有社会包容性意义。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●</div>
+        <div class="persp-text">持续改善既有产品线（Mi Band系列）的设计语言与交互系统——属于改善型，重心在当下品质，时间视角相对薄弱。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">这是一款为注重健康、热爱运动的人群设计的智能穿戴设备。全面屏无实体按键的设计使用户能够实时查看并记录健康及运动数据，这一点获得了高度评价。轻便的操控性、交互性、统一的视觉呈现以及动态设计系统，所有功能均在高水准上整合实现。并且，该产品以低廉的价格提供给用户。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语最后特意提到"低价格"——这在G-mark评语中不常见。结合人类视角中的包容性设计理念，价格本身被视为设计决策的一部分：让更多人能获得健康管理能力。这是"社会关怀"的一种表达形式，而非单纯的商业策略。同时，评语对"高水准整合"的表述，说明这是一个以产业视角取胜的典型改善型案例。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="category-separator">
+  <span class="category-label"><span class="category-dot dot-hardware"></span>实体产品 / 硬件为主</span>
+</div>
+
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/dyson_pencilvac.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-gold">Gold Award</span>
+      <span class="badge badge-year">2025</span>
+      <span class="badge badge-year">Home Electronics</span>
+    </div>
+    <div class="product-name">Dyson PencilVac Fluffycones</div>
+    <div class="product-company">Dyson K.K.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">专为日本住环境研究设计：1.8kg超轻量、38mm超细径、95mm低家具可入、四锥形刷防缠发、注射器式倒尘零接触——对日常身体负担和卫生焦虑的直接回应。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">戴森史上最小最快吸尘马达、新滤网技术、新压缩集尘仓，三项全新技术突破。从前后运动到全方位自由操控，重新定义吸尘机品类的技术边界。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●</div>
+        <div class="persp-text">针对日本特有"义务感清洁文化"（全球尘埃调查2020）重新设计使用体验——从义务变乐趣，提出"轻快扫除"的生活方式新提案。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●</div>
+        <div class="persp-text">在吸尘机成熟品类中以全新形态图标（矩形连接结构）替代传统形态图标——传承吸力性能诉求，开创新一代视觉符号。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">与性能相连的特征性矩形结构，赋予产品独特的外观与存在感。评审团的关注与赞赏集中于：在强调吸力结构与马达性能的既有形态图标基础上，创造出全新的形态图标这一点。制造商对探索与开发的热忱所催生的卓越操控性，令用户感到惊喜与折服。其设计力成功地将创新个性化、符号化。工程师与设计师在高维度上的协同，创造出具有进化感与精密感的独特产品。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">金奖评语的核心词是"形态图标（form icon）"——不是说它好用，而是说它创造了新的品类视觉语言。这是时间视角中"传承与创新"的最高体现：吸尘机的性能符号被重新编码为全新造型。评委看的不是功能列表，而是这个形态能否成为行业的下一个参照物。</div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="product-group">
+  <div class="product-image">
+    <img src="images/vixion01.png" alt="product image" loading="lazy">
+  </div>
+<div class="product-card">
+  <div class="card-header">
+    <div class="badge-row">
+      <span class="badge badge-focus">Good Focus Award [技术·传承]</span>
+      <span class="badge badge-year">2024</span>
+      <span class="badge badge-year">Personal Accessories</span>
+    </div>
+    <div class="product-name">Autofocus Eyewear ViXion01</div>
+    <div class="product-company">ViXion Inc. / nendo Inc. / 0100010 Co., Ltd.</div>
+  </div>
+  <div class="card-body">
+    <div class="section-label section-label-perspectives">四大视角对应</div>
+    <div class="perspectives">
+      <div class="persp-item">
+        <div class="persp-tag tag-human">人类视角 ●●●</div>
+        <div class="persp-text">覆盖低视力、老花、近视等多类视觉障碍人群；55g轻量+10小时续航+左右非对称设计降低佩戴负担；5cm至无限远全域自动对焦，真正无感使用。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-industry">产业视角 ●●●</div>
+        <div class="persp-text">约6mm直径液态镜片实时改变厚度与形状——开创"自动对焦眼镜"全新品类。有别于VR娱乐设备方向，专注于"看见"的功能性解决，定义了新的产业赛道。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-social">社会视角 ●●●</div>
+        <div class="persp-text">高龄化社会背景下，视力下降导致失业、停止阅读甚至认知症的社会问题有明确回应。改变有视力困难者的生活方式，对社会生产力与老龄健康有直接贡献。</div>
+      </div>
+      <div class="persp-item">
+        <div class="persp-tag tag-time">时间视角 ●●●</div>
+        <div class="persp-text">目前处于眼球大小镜片开发阶段，未来目标为普通眼镜大小——评审明确将"未来发展前景"列为评分依据。新规型中将来性权重体现最典型。</div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="section-label section-label-comments">评审委员评语（完整翻译）</div>
+    <div class="comment-box">
+      <div class="comment-label">原文翻译</div>
+      <div class="comment-text">利用创新数字技术实现了能够连续切换视角的自动对焦功能，对于将"眼镜"这一工具带来范式转变、创造新价值的可能性，评审给予了高度评价。作为首款聚焦于视力的身体增强设备的初次尝试，目前尚处于眼球大小镜片的开发阶段，未来发展至普通眼镜大小镜片的前景被认为极具期待。</div>
+    </div>
+    <div class="insight-box">
+      <div class="insight-label">评委真正在意什么</div>
+      <div class="insight-text">评语明确承认产品"目前仍在开发阶段"，但仍获奖——这正是新规型"将来性"权重的典型运用。评委不是在评判现有产品的完成度，而是在评判这个方向是否有资格成为未来的起点。获得技术传承专项奖，也印证了评委认可其技术路径的独创性与可持续演化潜力。</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body>
+</html>
